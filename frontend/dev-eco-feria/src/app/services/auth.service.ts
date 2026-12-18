@@ -130,24 +130,29 @@ export class AuthService {
         const result = await signInWithPopup(this.auth, this.googleProvider);
         const user = result.user;
 
-        // Verificar si el usuario ya existe en Firestore
-        const userRef = doc(this.firestore, `usuarios/${user.uid}`);
-        const docSnap = await getDoc(userRef);
+        // La autenticación ya fue exitosa; un fallo al sincronizar Firestore
+        // no debe mostrarse como un fallo de inicio de sesión.
+        const fallbackUserData = {
+          id: user.uid,
+          nombre: user.displayName || 'Usuario de Google',
+          email: user.email,
+          foto: user.photoURL,
+          rol: 'usuario',
+          fecha_registro: new Date().toISOString()
+        };
+        this._userData.set(fallbackUserData);
 
-        if (!docSnap.exists()) {
-          // Si es un usuario nuevo de Google, registrarlo en Firestore
-          const userData = {
-            id: user.uid,
-            nombre: user.displayName || 'Usuario de Google',
-            email: user.email,
-            foto: user.photoURL,
-            rol: 'usuario',
-            fecha_registro: new Date().toISOString()
-          };
-          await setDoc(userRef, userData);
-          this._userData.set(userData);
-        } else {
-          this._userData.set(docSnap.data());
+        try {
+          const userRef = doc(this.firestore, `usuarios/${user.uid}`);
+          const docSnap = await getDoc(userRef);
+
+          if (docSnap.exists()) {
+            this._userData.set(docSnap.data());
+          } else {
+            await setDoc(userRef, fallbackUserData);
+          }
+        } catch (profileError) {
+          console.error('Google authentication succeeded, but profile sync failed:', profileError);
         }
 
         return { success: true };
