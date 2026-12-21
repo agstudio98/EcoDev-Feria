@@ -8,6 +8,7 @@ import {
   user,
   updateProfile,
   sendPasswordResetEmail,
+  sendEmailVerification,
   updatePassword,
   GoogleAuthProvider,
   signInWithPopup
@@ -110,6 +111,10 @@ export class AuthService {
       try {
         console.log("Iniciando sesión para:", email);
         const result = await signInWithEmailAndPassword(this.auth, email, password);
+        if (!result.user.emailVerified) {
+          await signOut(this.auth);
+          return { success: false, error: 'auth/email-not-verified' };
+        }
         console.log("Sesión iniciada con éxito para UID:", result.user.uid);
         
         // Esperamos un momento para que el token se propague
@@ -168,6 +173,7 @@ export class AuthService {
       try {
         const result = await createUserWithEmailAndPassword(this.auth, email, password);
         await updateProfile(result.user, { displayName: nombre });
+        await sendEmailVerification(result.user);
 
         const userData = {
           id: result.user.uid,
@@ -179,9 +185,10 @@ export class AuthService {
         
         const userRef = doc(this.firestore, `usuarios/${result.user.uid}`);
         await setDoc(userRef, userData);
-        this._userData.set(userData);
+        this._userData.set(null);
+        await signOut(this.auth);
 
-        return { success: true };
+        return { success: true, requiresEmailVerification: true };
       } catch (error: any) {
         console.error("Register error:", error);
         return { success: false, error: error.code || error.message };

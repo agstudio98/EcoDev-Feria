@@ -121,8 +121,9 @@ export class LoginComponent {
     } else {
       const result = await this.authService.register(this.email, this.password, this.nombre);
       if (result.success) {
-        this.messageService.showMessage('Cuenta Creada', 'Te has registrado exitosamente. Redirigiendo...', 'success');
-        setTimeout(() => this.router.navigateByUrl('/dashboard'), 2000);
+        this.isLogin = true;
+        this.password = '';
+        this.messageService.showMessage('Confirma tu correo', 'Te enviamos un enlace de verificación. Confirma tu dirección antes de iniciar sesión.', 'success');
       } else {
         this.messageService.showMessage('Error de Registro', this.translateError(result.error), 'error');
       }
@@ -131,6 +132,7 @@ export class LoginComponent {
   }
 
   private translateError(error: string): string {
+    if (error.includes('auth/email-not-verified')) return 'Confirma tu correo desde el enlace que te enviamos antes de iniciar sesión.';
     if (error.includes('auth/operation-not-allowed')) return 'El inicio de sesión con Google no está habilitado en la consola de Firebase.';
     if (error.includes('auth/invalid-credential')) return 'Credenciales incorrectas.';
     if (error.includes('auth/user-not-found')) return 'Usuario no encontrado.';
