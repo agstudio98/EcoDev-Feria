@@ -43,9 +43,8 @@ jobs:
           JSON
           npx cap add android
           npx cap sync android
-          sed -i -E 's/compileSdkVersion = 37/compileSdkVersion = 36/; s/targetSdkVersion = 37/targetSdkVersion = 36/' android/variables.gradle
       - name: Install Android SDK packages
-        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: sdkmanager --channel=3 --install "platforms;android-37.2-beta3" "build-tools;37.0.0" "platform-tools"
       - name: Build APK
         working-directory: frontend/dev-eco-feria/android
         run: ./gradlew --no-daemon assembleDebug
