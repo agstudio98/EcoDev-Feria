@@ -26,6 +26,7 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
+          packages: platform-tools
       - name: Install Capacitor
         working-directory: frontend/dev-eco-feria
         run: npm install --no-save --package-lock=false --legacy-peer-deps @capacitor/core@9.2.0 @capacitor/cli@9.2.0 @capacitor/android@9.2.0
