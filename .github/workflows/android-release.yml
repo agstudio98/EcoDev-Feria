@@ -46,6 +46,11 @@ jobs:
           JSON
           npx cap add android
           npx cap sync android
+      - name: Set Android version
+        working-directory: frontend/dev-eco-feria
+        run: |
+          sed -i 's/versionCode 1/versionCode 2/' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "1.0.1"/' android/app/build.gradle
       - name: Install Android SDK packages
         run: sdkmanager --channel=3 --install "platforms;android-37.2-beta3" "build-tools;37.0.0" "platform-tools"
       - name: Build APK
