@@ -15,5 +15,5 @@ if ((window as any).__APK_BUILD__ === true) {
 
 if ((window as any).__APK_BUILD__ !== true) {
  const style=document.createElement('style');style.textContent='.apk-site-download{position:fixed;z-index:9998;right:16px;bottom:16px;padding:12px 16px;border-radius:999px;background:#0f172a;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;box-shadow:0 8px 24px #0003}';document.head.appendChild(style);
- const link=document.createElement('a');link.className='apk-site-download';link.href='https://github.com/agstudio98/EcoDev-Feria/releases/download/v1.0.2/ecodev-v1.0.2.apk';link.textContent='↓ Descargar APK 1.0.2';link.setAttribute('aria-label','Descargar aplicación Android versión 1.0.2');document.body.appendChild(link);
+ const link=document.createElement('a');link.className='apk-site-download';link.href='https://github.com/agstudio98/EcoDev-Feria/releases/download/v1.0.3/ecodev-v1.0.3.apk';link.textContent='↓ Descargar APK 1.0.3';link.setAttribute('aria-label','Descargar aplicación Android versión 1.0.3');document.body.appendChild(link);
 }
